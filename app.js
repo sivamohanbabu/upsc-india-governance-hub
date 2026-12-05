@@ -362,6 +362,171 @@ renderRolesAndEligibility();
 renderTrends();
 renderFutureGrowth();
 renderQuiz();
+initHourlyUpdatesAndNotifications();
+
+// ============================================================================
+// Hourly Important Updates Ticker, Image Rotation & Visual Notifications
+// ============================================================================
+const ONE_HOUR_SEC = 3600;
+let tickerItems = [];
+let alertIdx = 0;
+let secondsLeft = ONE_HOUR_SEC;
+let tickerPaused = false;
+
+function renderTickerStrip() {
+  const track = document.getElementById("ticker-track");
+  if (!tickerItems.length) return;
+  track.innerHTML = tickerItems
+    .map(
+      (item) => `
+      <a class="ticker-item" href="${item.link}" target="_blank" rel="noopener noreferrer">
+        <img class="ticker-thumb" src="${item.image}" alt="" />
+        <span><strong>[${item.category}]</strong> ${item.title}</span>
+      </a>`
+    )
+    .join("");
+}
+
+function showVisualNotification(item, triggerNative = false) {
+  if (!item) return;
+  const toast = document.getElementById("notif-toast");
+  document.getElementById("notif-img").src = item.image || "assets/india_gate.jpg";
+  document.getElementById("notif-title").textContent = item.title;
+  document.getElementById("notif-meta").textContent = `${item.category} · ${item.pubDate || "Official"}`;
+  document.getElementById("notif-link").href = item.link || "https://pib.gov.in/";
+  toast.classList.remove("hidden");
+
+  if (triggerNative && "Notification" in window && Notification.permission === "granted") {
+    try {
+      new Notification("UPSC India Hub — Hourly Update", {
+        body: item.title,
+        icon: "assets/flag_of_india.svg"
+      });
+    } catch {
+      // ignore notification errors in restricted frames
+    }
+  }
+}
+
+function cycleAlertAndImage(triggerNative = false) {
+  if (!tickerItems.length) return;
+  alertIdx = (alertIdx + 1) % tickerItems.length;
+  const item = tickerItems[alertIdx];
+  // Rotate Hero Landmark & Flag Carousel in sync every hour
+  renderHeroSlide(state.slideIdx + 1);
+  showVisualNotification(item, triggerNative);
+  const badge = document.getElementById("notif-badge");
+  if (badge) badge.textContent = String((alertIdx % tickerItems.length) + 1);
+}
+
+async function fetchHourlyUpdates(isHourlyRefresh = false) {
+  try {
+    const resp = await fetch(`updates.json?t=${Date.now()}`);
+    if (resp.ok) {
+      const data = await resp.json();
+      if (Array.isArray(data.items) && data.items.length) {
+        tickerItems = data.items;
+        renderTickerStrip();
+        if (isHourlyRefresh) {
+          cycleAlertAndImage(true);
+        } else {
+          showVisualNotification(tickerItems[0], false);
+        }
+        return;
+      }
+    }
+  } catch {
+    // fallback if offline
+  }
+  if (!tickerItems.length) {
+    tickerItems = [
+      {
+        title: "IndiaAI Mission, Semicon 2.0 & 24 Live GoI Portals Ready for Revision",
+        category: "UPSC Brief",
+        link: "#trends",
+        image: "assets/sansad_bhavan.jpg",
+        pubDate: "Hourly Brief"
+      }
+    ];
+    renderTickerStrip();
+    showVisualNotification(tickerItems[0], false);
+  }
+}
+
+function initHourlyUpdatesAndNotifications() {
+  fetchHourlyUpdates(false);
+
+  const marquee = document.getElementById("ticker-marquee");
+  const toggleBtn = document.getElementById("btn-ticker-toggle");
+  const nextBtn = document.getElementById("btn-next-alert");
+  const pushBtn = document.getElementById("btn-enable-push");
+  const bellBtn = document.getElementById("btn-notif-bell");
+  const closeBtn = document.getElementById("notif-close");
+  const timerEl = document.getElementById("hourly-countdown");
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      tickerPaused = !tickerPaused;
+      marquee.classList.toggle("paused", tickerPaused);
+      toggleBtn.textContent = tickerPaused ? "Resume Scroll" : "Pause Scroll";
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      cycleAlertAndImage(false);
+      secondsLeft = ONE_HOUR_SEC;
+    });
+  }
+
+  if (bellBtn) {
+    bellBtn.addEventListener("click", () => {
+      const toast = document.getElementById("notif-toast");
+      if (toast.classList.contains("hidden")) {
+        showVisualNotification(tickerItems[alertIdx] || tickerItems[0], false);
+      } else {
+        cycleAlertAndImage(false);
+      }
+    });
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      document.getElementById("notif-toast").classList.add("hidden");
+    });
+  }
+
+  if (pushBtn) {
+    if ("Notification" in window && Notification.permission === "granted") {
+      pushBtn.textContent = "Alerts Active ✓";
+    }
+    pushBtn.addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        showVisualNotification(tickerItems[alertIdx] || tickerItems[0], false);
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        pushBtn.textContent = "Alerts Active ✓";
+        showVisualNotification(tickerItems[alertIdx] || tickerItems[0], true);
+      } else {
+        pushBtn.textContent = "In-Page Alerts Active";
+      }
+    });
+  }
+
+  // 1-second countdown + automatic 1-hour (3600s) fetch + image/notification cycle
+  setInterval(() => {
+    secondsLeft -= 1;
+    if (secondsLeft <= 0) {
+      secondsLeft = ONE_HOUR_SEC;
+      fetchHourlyUpdates(true);
+    }
+    const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+    const secs = String(secondsLeft % 60).padStart(2, "0");
+    if (timerEl) timerEl.textContent = `Next 1h image & alert: ${mins}:${secs}`;
+  }, 1000);
+}
 
 // 4B. Job Portals, Roles & Interactive Eligibility Checker
 function renderJobPortals() {

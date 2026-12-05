@@ -28,6 +28,7 @@
       </div>
 
       <div class="nav-right-actions">
+        <button id="btn-notif-bell" class="bell-btn" type="button" title="View latest hourly notification">&#128276; <span id="notif-badge" class="bell-badge">1</span></button>
         <button id="btn-mobile-menu" class="mobile-menu-btn" type="button" aria-label="Open navigation menu">&#9776; Menu</button>
         <a class="nav-cta" href="#quiz">PRACTICE QUIZ</a>
       </div>
@@ -73,6 +74,22 @@
   </header>
 
   <article id="top" class="blog-post">
+    <!-- Hourly Scrolling Important Updates Ticker & Notification Strip -->
+    <div class="updates-ticker-wrap" aria-label="Hourly Official Updates Ticker">
+      <div class="ticker-head">
+        <span class="ticker-live-pill"><span class="pulse-dot"></span> LIVE PIB &amp; UPSC</span>
+        <span id="hourly-countdown" class="ticker-timer">Next 1h image &amp; alert: 60:00</span>
+        <div class="ticker-actions">
+          <button id="btn-ticker-toggle" class="ticker-ctrl-btn" type="button">Pause Scroll</button>
+          <button id="btn-next-alert" class="ticker-ctrl-btn" type="button">Next Alert &amp; Image</button>
+          <button id="btn-enable-push" class="ticker-ctrl-btn accent" type="button">Enable Browser Alerts</button>
+        </div>
+      </div>
+      <div class="ticker-marquee" id="ticker-marquee">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+    </div>
+
     <!-- Hero Editorial Stack -->
     <div class="preheader">
       <img src="assets/flag_of_india.svg" alt="Indian Flag" style="width:22px;height:15px;border-radius:2px;" />
@@ -531,6 +548,25 @@
       <span>Images: Wikimedia Commons (Public Domain / CC)</span>
     </div>
   </footer>
+
+  <!-- Floating Hourly Visual Notification Toast -->
+  <aside id="notif-toast" class="notif-toast hidden" role="status" aria-live="polite">
+    <img id="notif-img" class="notif-img" src="assets/india_gate.jpg" alt="Update visual" />
+    <div class="notif-body">
+      <div class="notif-top">
+        <span class="notif-tag">
+          <img src="assets/flag_of_india.svg" alt="Flag" style="width:14px;height:10px;border-radius:1px;" />
+          HOURLY UPDATE ALERT
+        </span>
+        <button id="notif-close" class="notif-close" type="button" aria-label="Close notification">&times;</button>
+      </div>
+      <div id="notif-title" class="notif-title">Loading latest PIB &amp; UPSC update...</div>
+      <div class="notif-foot">
+        <span id="notif-meta" class="notif-meta">PIB Live Feed</span>
+        <a id="notif-link" href="https://pib.gov.in/" target="_blank" rel="noopener noreferrer">Read Official &rarr;</a>
+      </div>
+    </div>
+  </aside>
 
   <script type="module" src="app.js"></script>
 </body>
