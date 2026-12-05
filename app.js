@@ -1,0 +1,350 @@
+import {
+  BORDERS,
+  GOV_PORTALS,
+  LATEST_TRENDS,
+  MHA_STRUCTURE,
+  QUIZ_QUESTIONS,
+  STATES_UTS,
+  UNION_MINISTRIES_CLUSTERS,
+  UPSC_STAGES
+} from "./data.js";
+
+const HERO_SLIDES = [
+  {
+    src: "assets/sansad_bhavan.jpg",
+    title: "Sansad Bhavan & The Indian Tricolour",
+    desc: "Seat of India's bicameral Parliament (Lok Sabha & Rajya Sabha) governing 28 States, 8 UTs, and 53 Union Ministries."
+  },
+  {
+    src: "assets/india_gate.jpg",
+    title: "India Gate, New Delhi — National Sovereignty",
+    desc: "Iconic ceremonial heart of New Delhi connecting Kartavya Path, Rashtrapati Bhavan, and Central Secretariat Ministries."
+  },
+  {
+    src: "assets/supreme_court.jpg",
+    title: "Supreme Court of India — Guardian of the Constitution",
+    desc: "Apex constitutional court safeguarding Fundamental Rights, Judicial Review, and Cooperative Federalism (GS-II)."
+  },
+  {
+    src: "assets/isro_lvm3.jpg",
+    title: "ISRO LVM3 Launch — India's $9B Space Economy",
+    desc: "~440 space startups, 100+ IN-SPACe authorizations, and ~400 foreign satellite launches driving GS-III Science & Tech."
+  },
+  {
+    src: "assets/bsf_soldier.jpg",
+    title: "Border Security Force (BSF) — First Line of Defence",
+    desc: "One of MHA's 7 CAPFs safeguarding India's 15,106.7 km international land borders alongside ITBP, SSB, and Assam Rifles."
+  }
+];
+
+const state = {
+  slideIdx: 0,
+  stateFilter: "all",
+  stateSearch: "",
+  portalSearch: "",
+  trendFilter: "all",
+  quizAnswered: {},
+  quizCorrect: 0,
+  speaking: false
+};
+
+// Mega-menu toggle
+const megaBtn = document.getElementById("btn-mega");
+const megaPanel = document.getElementById("mega-panel");
+megaBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  megaPanel.classList.toggle("hidden");
+});
+document.addEventListener("click", () => megaPanel.classList.add("hidden"));
+megaPanel.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => megaPanel.classList.add("hidden"))
+);
+
+// Hero Landmark Carousel
+function renderHeroSlide(idx) {
+  state.slideIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+  const s = HERO_SLIDES[state.slideIdx];
+  const img = document.getElementById("hero-slide-img");
+  img.src = s.src;
+  img.alt = s.title;
+  document.getElementById("hero-slide-title").textContent = s.title;
+  document.getElementById("hero-slide-desc").textContent = s.desc;
+
+  document.getElementById("hero-thumbs").innerHTML = HERO_SLIDES.map(
+    (item, i) => `<button class="hero-thumb-pill ${i === state.slideIdx ? "active" : ""}" data-slide="${i}" type="button">${item.title.split("—")[0].split("&")[0].trim()}</button>`
+  ).join("");
+
+  document.querySelectorAll(".hero-thumb-pill").forEach((b) =>
+    b.addEventListener("click", () => renderHeroSlide(parseInt(b.dataset.slide, 10)))
+  );
+}
+
+document.getElementById("hero-prev").addEventListener("click", () => renderHeroSlide(state.slideIdx - 1));
+document.getElementById("hero-next").addEventListener("click", () => renderHeroSlide(state.slideIdx + 1));
+
+// Covasant-Style Audio Narration Player (Web Speech Synthesis)
+const audioBtn = document.getElementById("audio-btn");
+const audioStatus = document.getElementById("audio-status");
+const BRIEF_TEXT =
+  "Welcome to the UPSC India Governance Hub. Under the Allocation of Business Rules 1961, the Government of India operates through 53 Union Ministries, 28 States, and 8 Union Territories, safeguarding 15,106.7 kilometres of land borders and 7,516.6 kilometres of coastline. Key 2025 to 2026 milestones include the IndiaAI Mission, Semicon 2.0 with 1.27 lakh crore rupees outlay, 7.4 percent real GDP growth, 4.4 percent fiscal deficit, and record 38,424 crore rupees in defence exports.";
+
+audioBtn.addEventListener("click", () => {
+  if (!("speechSynthesis" in window)) {
+    audioStatus.textContent = "Audio playback unsupported in this browser — read executive summary below.";
+    return;
+  }
+  if (state.speaking) {
+    window.speechSynthesis.cancel();
+    state.speaking = false;
+    audioBtn.innerHTML = "&#9654;";
+    audioStatus.textContent = "Listen to SME Executive Brief: India's Ministries, Borders & 2025–26 Trends";
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(BRIEF_TEXT);
+  utter.rate = 1.02;
+  utter.onend = () => {
+    state.speaking = false;
+    audioBtn.innerHTML = "&#9654;";
+    audioStatus.textContent = "Listen to SME Executive Brief: India's Ministries, Borders & 2025–26 Trends";
+  };
+  state.speaking = true;
+  audioBtn.innerHTML = "&#10074;&#10074;";
+  audioStatus.textContent = "Playing SME Executive Brief...";
+  window.speechSynthesis.speak(utter);
+});
+
+// Sticky TOC Scroll-Spy + Mobile Dropdown + Copy URL
+const tocLinks = document.querySelectorAll(".cvx-toc__link");
+const mobileToc = document.getElementById("mobile-toc");
+mobileToc.addEventListener("change", () => {
+  const target = document.querySelector(mobileToc.value);
+  if (target) target.scrollIntoView({ behavior: "smooth" });
+});
+
+const sections = ["overview", "states-borders", "ministries-mha", "portals", "trends", "faq", "quiz"];
+window.addEventListener("scroll", () => {
+  let active = sections[0];
+  for (const id of sections) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 160) active = id;
+  }
+  tocLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${active}`));
+});
+
+const copyUrlBtn = document.getElementById("btn-copy-url");
+copyUrlBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    copyUrlBtn.classList.add("is-copied");
+    copyUrlBtn.innerHTML = "&#10003;";
+    setTimeout(() => {
+      copyUrlBtn.classList.remove("is-copied");
+      copyUrlBtn.innerHTML = "&#128279;";
+    }, 1800);
+  } catch {
+    // ignore clipboard errors
+  }
+});
+
+// 1. Syllabus Cards
+function renderSyllabus() {
+  document.getElementById("syllabus-grid").innerHTML = UPSC_STAGES.map(
+    (s) => `
+    <div class="cv-card">
+      <span class="pill-mini">${s.type}</span>
+      <h3 style="margin-top:10px;">${s.stage}</h3>
+      <ul>
+        ${s.papers.map((p) => `<li><strong>${p.name}</strong> (${p.marks}) — ${p.focus}</li>`).join("")}
+      </ul>
+    </div>`
+  ).join("");
+}
+
+// 2. Borders & States
+function renderBorders() {
+  document.getElementById("borders-tbody").innerHTML = BORDERS.map(
+    (b) => `
+    <tr>
+      <td><strong>${b.country}</strong></td>
+      <td><span class="pill-mini coral">${b.length}</span></td>
+      <td>${b.states}</td>
+      <td>${b.force}</td>
+    </tr>`
+  ).join("");
+}
+
+function renderStates() {
+  const q = state.stateSearch.trim().toLowerCase();
+  const filtered = STATES_UTS.filter((item) => {
+    if (state.stateFilter === "State" && item.type !== "State") return false;
+    if (state.stateFilter === "UT" && item.type !== "UT") return false;
+    if (state.stateFilter === "coastal" && !item.coastal) return false;
+    if (state.stateFilter === "landborder" && item.borders.length === 0) return false;
+    if (q) {
+      const hay = `${item.name} ${item.type} ${item.borders.join(" ")} ${item.coastal ? "coastal" : ""} ${item.note}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("states-grid").innerHTML = filtered
+    .map(
+      (s) => `
+    <div class="cv-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+        <h3 style="margin:0;">${s.name}</h3>
+        <span class="pill-mini ${s.type === "UT" ? "coral" : ""}">${s.type}</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+        ${s.coastal ? '<span class="pill-mini green">Coastal</span>' : ""}
+        ${s.borders.map((b) => `<span class="pill-mini">Border: ${b}</span>`).join("")}
+      </div>
+      <p>${s.note}</p>
+    </div>`
+    )
+    .join("");
+}
+
+document.getElementById("state-search").addEventListener("input", (e) => {
+  state.stateSearch = e.target.value;
+  renderStates();
+});
+document.querySelectorAll("#state-filters .chip-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#state-filters .chip-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.stateFilter = btn.dataset.sf;
+    renderStates();
+  });
+});
+
+// 3. Ministries & MHA
+function renderMinistries() {
+  document.getElementById("mha-depts").innerHTML = MHA_STRUCTURE.departments
+    .map((d) => `<li><strong>${d.name}:</strong> ${d.role}</li>`)
+    .join("");
+  document.getElementById("mha-capfs").innerHTML = MHA_STRUCTURE.capfs
+    .map((c) => `<li><strong>${c.name}:</strong> ${c.mandate}</li>`)
+    .join("");
+  document.getElementById("ministries-grid").innerHTML = UNION_MINISTRIES_CLUSTERS.map(
+    (c) => `
+    <div class="cv-card">
+      <h3>${c.cluster}</h3>
+      <ul>${c.ministries.map((m) => `<li>${m}</li>`).join("")}</ul>
+    </div>`
+  ).join("");
+}
+
+// 4. 24 Portals
+function renderPortals() {
+  const q = state.portalSearch.trim().toLowerCase();
+  const list = GOV_PORTALS.filter((p) => {
+    if (!q) return true;
+    return `${p.name} ${p.domain} ${p.upsc} ${p.url}`.toLowerCase().includes(q);
+  });
+
+  document.getElementById("portals-grid").innerHTML = list
+    .map(
+      (p) => `
+    <div class="cv-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+        <span class="pill-mini">${p.domain}</span>
+        <span class="pill-mini green">HTTP 200</span>
+      </div>
+      <h3><a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.name} &rarr;</a></h3>
+      <p>${p.upsc}</p>
+    </div>`
+    )
+    .join("");
+}
+
+document.getElementById("portal-search").addEventListener("input", (e) => {
+  state.portalSearch = e.target.value;
+  renderPortals();
+});
+
+// 5. Trends
+function renderTrends() {
+  const list = LATEST_TRENDS.filter((t) => state.trendFilter === "all" || t.category === state.trendFilter);
+  document.getElementById("trends-grid").innerHTML = list
+    .map(
+      (t) => `
+    <div class="cv-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+        <span class="pill-mini coral">${t.gsPaper}</span>
+        <span class="pill-mini green">${t.source}</span>
+      </div>
+      <h3>${t.title}</h3>
+      <ul>${t.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
+    </div>`
+    )
+    .join("");
+}
+
+document.querySelectorAll("#trend-filters .chip-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#trend-filters .chip-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.trendFilter = btn.dataset.tf;
+    renderTrends();
+  });
+});
+
+// 6. Quiz
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = QUIZ_QUESTIONS.map(
+    (item, qIdx) => `
+    <div class="quiz-box">
+      <div><strong>Q${qIdx + 1}.</strong> ${item.q}</div>
+      <div class="quiz-opts">
+        ${item.options
+          .map((opt, oIdx) => `<button class="quiz-opt" data-q="${qIdx}" data-o="${oIdx}" type="button">${opt}</button>`)
+          .join("")}
+      </div>
+      <div class="quiz-explain" id="exp-${qIdx}"><strong>Explanation:</strong> ${item.explain}</div>
+    </div>`
+  ).join("");
+
+  container.querySelectorAll(".quiz-opt").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const qIdx = parseInt(btn.dataset.q, 10);
+      const oIdx = parseInt(btn.dataset.o, 10);
+      if (state.quizAnswered[qIdx] != null) return;
+      state.quizAnswered[qIdx] = oIdx;
+
+      const qObj = QUIZ_QUESTIONS[qIdx];
+      container.querySelectorAll(`.quiz-opt[data-q="${qIdx}"]`).forEach((s, idx) => {
+        if (idx === qObj.answer) s.classList.add("correct");
+        else if (idx === oIdx) s.classList.add("wrong");
+      });
+      if (oIdx === qObj.answer) state.quizCorrect += 1;
+      document.getElementById(`exp-${qIdx}`).classList.add("show");
+      document.getElementById("quiz-score").textContent = `Score: ${state.quizCorrect} / ${QUIZ_QUESTIONS.length}`;
+    });
+  });
+}
+
+// Daily Digest Goal Form
+document.getElementById("digest-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const val = document.getElementById("digest-input").value.trim();
+  if (!val) return;
+  localStorage.setItem("upsc_daily_goal", val);
+  document.getElementById("digest-msg").textContent = `Saved revision goal: "${val}"`;
+  document.getElementById("digest-input").value = "";
+});
+const savedGoal = localStorage.getItem("upsc_daily_goal");
+if (savedGoal) {
+  document.getElementById("digest-msg").textContent = `Current saved goal: "${savedGoal}"`;
+}
+
+renderHeroSlide(0);
+renderSyllabus();
+renderBorders();
+renderStates();
+renderMinistries();
+renderPortals();
+renderTrends();
+renderQuiz();
