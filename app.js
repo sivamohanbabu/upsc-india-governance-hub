@@ -1,6 +1,10 @@
 import {
   BORDERS,
+  CONTRIBUTION_TRACKS,
+  FUTURE_GROWTH_PILLARS,
   GOV_PORTALS,
+  JOB_PORTALS,
+  JOB_ROLES,
   LATEST_TRENDS,
   MHA_STRUCTURE,
   QUIZ_QUESTIONS,
@@ -42,6 +46,8 @@ const state = {
   stateFilter: "all",
   stateSearch: "",
   portalSearch: "",
+  roleFilter: "all",
+  contribTrack: "civil",
   trendFilter: "all",
   quizAnswered: {},
   quizCorrect: 0,
@@ -122,7 +128,7 @@ mobileToc.addEventListener("change", () => {
   if (target) target.scrollIntoView({ behavior: "smooth" });
 });
 
-const sections = ["overview", "states-borders", "ministries-mha", "portals", "trends", "faq", "quiz"];
+const sections = ["overview", "states-borders", "ministries-mha", "portals", "careers", "trends", "future-growth", "faq", "quiz"];
 window.addEventListener("scroll", () => {
   let active = sections[0];
   for (const id of sections) {
@@ -346,5 +352,104 @@ renderBorders();
 renderStates();
 renderMinistries();
 renderPortals();
+renderJobPortals();
+renderRolesAndEligibility();
 renderTrends();
+renderFutureGrowth();
 renderQuiz();
+
+// 4B. Job Portals, Roles & Interactive Eligibility Checker
+function renderJobPortals() {
+  document.getElementById("job-portals-grid").innerHTML = JOB_PORTALS.map(
+    (j) => `
+    <div class="cv-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+        <span class="pill-mini">${j.category}</span>
+        <span class="pill-mini green">HTTP 200</span>
+      </div>
+      <h3><a href="${j.url}" target="_blank" rel="noopener noreferrer">${j.name} &rarr;</a></h3>
+      <p>${j.desc}</p>
+    </div>`
+  ).join("");
+}
+
+function isRoleEligible(role, age, cat, edu) {
+  const bonus = cat === "obc" ? role.obcBonus : cat === "scst" ? role.scstBonus : 0;
+  const effectiveMax = role.maxAgeGen + bonus;
+  const ageOk = age >= role.minAge && age <= effectiveMax;
+  let eduOk = true;
+  if (role.edu === "eng") eduOk = edu === "eng";
+  else if (role.edu === "science") eduOk = edu === "eng" || edu === "science";
+  return ageOk && eduOk;
+}
+
+function renderRolesAndEligibility() {
+  const age = parseInt(document.getElementById("elig-age").value, 10) || 23;
+  const cat = document.getElementById("elig-cat").value;
+  const edu = document.getElementById("elig-edu").value;
+
+  const eligibleAll = JOB_ROLES.filter((r) => isRoleEligible(r, age, cat, edu));
+  document.getElementById("elig-summary").textContent =
+    `Based on Age ${age} (${cat.toUpperCase()}) & selected degree: You match ${eligibleAll.length} of ${JOB_ROLES.length} major Central Government tracks.`;
+
+  const list = JOB_ROLES.filter((r) => state.roleFilter === "all" || r.track === state.roleFilter);
+  document.getElementById("roles-tbody").innerHTML = list
+    .map((r) => {
+      const ok = isRoleEligible(r, age, cat, edu);
+      const bonus = cat === "obc" ? r.obcBonus : cat === "scst" ? r.scstBonus : 0;
+      const ageRange = `${r.minAge}–${r.maxAgeGen} yrs${bonus ? ` (+${bonus} ${cat.toUpperCase()})` : ""}`;
+      return `
+      <tr>
+        <td><strong>${r.role}</strong><div class="muted" style="font-size:11.5px;">${r.track}</div></td>
+        <td><span class="pill-mini">${ageRange}</span></td>
+        <td>${r.attempts}</td>
+        <td><strong>${r.eduLabel}</strong><div class="muted" style="font-size:12px;margin-top:3px;">${r.duties}</div></td>
+        <td><span class="pill-mini ${ok ? "green" : "coral"}">${ok ? "Eligible" : "Check Criteria"}</span></td>
+      </tr>`;
+    })
+    .join("");
+}
+
+["elig-age", "elig-cat", "elig-edu"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", renderRolesAndEligibility);
+  document.getElementById(id).addEventListener("change", renderRolesAndEligibility);
+});
+
+document.querySelectorAll("#role-filters .chip-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#role-filters .chip-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.roleFilter = btn.dataset.rf;
+    renderRolesAndEligibility();
+  });
+});
+
+// 5B. Future Growth & Contribution Tracks
+function renderFutureGrowth() {
+  document.getElementById("growth-pillars-grid").innerHTML = FUTURE_GROWTH_PILLARS.map(
+    (g) => `
+    <div class="cv-card">
+      <span class="pill-mini green">${g.target}</span>
+      <h3 style="margin-top:8px;">${g.sector}</h3>
+      <ul>${g.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
+    </div>`
+  ).join("");
+
+  const tabsRoot = document.getElementById("contrib-tabs");
+  tabsRoot.innerHTML = CONTRIBUTION_TRACKS.map(
+    (t) => `<button class="chip-btn ${t.id === state.contribTrack ? "active" : ""}" data-ct="${t.id}" type="button">${t.label}</button>`
+  ).join("");
+
+  tabsRoot.querySelectorAll(".chip-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.contribTrack = btn.dataset.ct;
+      renderFutureGrowth();
+    });
+  });
+
+  const activeTrack = CONTRIBUTION_TRACKS.find((t) => t.id === state.contribTrack) || CONTRIBUTION_TRACKS[0];
+  document.getElementById("contrib-detail").innerHTML = `
+    <h3>${activeTrack.headline}</h3>
+    <ul>${activeTrack.actions.map((a) => `<li>${a}</li>`).join("")}</ul>
+  `;
+}

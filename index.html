@@ -19,10 +19,11 @@
 
       <div class="nav-links">
         <a class="nav-item" href="#overview">Blueprint</a>
-        <a class="nav-item" href="#states-borders">States &amp; Borders</a>
-        <a class="nav-item" href="#ministries-mha">Ministries &amp; MHA</a>
-        <a class="nav-item" href="#portals">24 GoI Portals</a>
-        <a class="nav-item" href="#trends">2025–26 Trends</a>
+        <a class="nav-item" href="#states-borders">Borders</a>
+        <a class="nav-item" href="#ministries-mha">Ministries</a>
+        <a class="nav-item" href="#portals">GoI Portals</a>
+        <a class="nav-item" href="#careers">Jobs &amp; Eligibility</a>
+        <a class="nav-item" href="#future-growth">Future Growth</a>
         <button id="btn-mega" class="nav-item nav-mega-trigger" type="button">Quick Jump &#9662;</button>
       </div>
 
@@ -35,17 +36,20 @@
           <a class="mega-link" href="#overview">UPSC 3-Stage Blueprint</a>
           <a class="mega-link" href="#ministries-mha">53 Union Ministries (AoB 1961)</a>
           <a class="mega-link" href="#ministries-mha">MHA 6 Departments &amp; 7 CAPFs</a>
+          <a class="mega-link" href="#states-borders">28 States, 8 UTs &amp; Borders</a>
         </div>
         <div class="mega-col">
-          <h4>Geography &amp; Security</h4>
-          <a class="mega-link" href="#states-borders">28 States &amp; 8 Union Territories</a>
-          <a class="mega-link" href="#states-borders">15,106.7 km Land Borders</a>
-          <a class="mega-link" href="#states-borders">7,516.6 km Maritime Coastline</a>
-        </div>
-        <div class="mega-col">
-          <h4>Current Affairs &amp; Practice</h4>
+          <h4>Official Portals &amp; Jobs</h4>
           <a class="mega-link" href="#portals">24 Live-Verified GoI Portals</a>
-          <a class="mega-link" href="#trends">IndiaAI, Semicon 2.0 &amp; Survey</a>
+          <a class="mega-link" href="#careers">11 Official Recruitment Portals</a>
+          <a class="mega-link" href="#careers">Job Roles &amp; Eligibility Checker</a>
+          <a class="mega-link" href="#faq">High-Yield UPSC FAQ</a>
+        </div>
+        <div class="mega-col">
+          <h4>Trends, Growth &amp; Practice</h4>
+          <a class="mega-link" href="#trends">2025–26 Trends &amp; AI Tie-Ups</a>
+          <a class="mega-link" href="#future-growth">Viksit Bharat 2047 Growth</a>
+          <a class="mega-link" href="#future-growth">How Youth &amp; Officers Contribute</a>
           <a class="mega-link" href="#quiz">Prelims Practice Lab</a>
         </div>
       </div>
@@ -130,7 +134,9 @@
           <li><a class="cvx-toc__link" href="#states-borders">States, UTs &amp; Total Borders</a></li>
           <li><a class="cvx-toc__link" href="#ministries-mha">53 Ministries &amp; MHA Wings</a></li>
           <li><a class="cvx-toc__link" href="#portals">24 Verified Central Gov Sites</a></li>
+          <li><a class="cvx-toc__link" href="#careers">Job Portals, Roles &amp; Eligibility</a></li>
           <li><a class="cvx-toc__link" href="#trends">2025–26 Trends &amp; AI Tie-Ups</a></li>
+          <li><a class="cvx-toc__link" href="#future-growth">Future Growth &amp; 2047 Contribution</a></li>
           <li><a class="cvx-toc__link" href="#faq">High-Yield UPSC FAQ</a></li>
           <li><a class="cvx-toc__link" href="#quiz">Prelims Practice Lab</a></li>
         </ul>
@@ -149,7 +155,9 @@
           <option value="#states-borders">States, UTs &amp; Total Borders</option>
           <option value="#ministries-mha">53 Ministries &amp; MHA Wings</option>
           <option value="#portals">24 Verified Central Gov Sites</option>
+          <option value="#careers">Job Portals, Roles &amp; Eligibility</option>
           <option value="#trends">2025–26 Trends &amp; AI Tie-Ups</option>
+          <option value="#future-growth">Future Growth &amp; 2047 Contribution</option>
           <option value="#faq">High-Yield UPSC FAQ</option>
           <option value="#quiz">Prelims Practice Lab</option>
         </select>
@@ -269,6 +277,69 @@
           <div id="portals-grid" class="cards-3"></div>
         </section>
 
+        <!-- Section 4B: Job Portals, Roles & Eligibility Criteria -->
+        <section id="careers">
+          <h2>Official Government Job Portals, Roles &amp; Eligibility Criteria</h2>
+          <p class="lead-p">
+            Navigate directly to verified Government of India recruitment portals (HTTP 200 verified) and check your eligibility across <strong>UPSC CSE, CAPF (AC), CDS, IFoS, SSC CGL, RBI Grade B, ISRO/DRDO &amp; IBPS</strong>.
+          </p>
+
+          <div id="job-portals-grid" class="cards-3"></div>
+
+          <!-- Interactive Eligibility Checker -->
+          <div class="elig-panel">
+            <h3 style="margin-bottom:4px;color:var(--ink-strong);">Interactive Eligibility Checker (Age, Category &amp; Degree)</h3>
+            <p class="muted">Enter your profile below to filter eligible Central Government examinations and officer roles.</p>
+            <div class="elig-inputs">
+              <div class="elig-field">
+                <label for="elig-age">Your Age (Years)</label>
+                <input id="elig-age" type="number" min="17" max="45" value="23" />
+              </div>
+              <div class="elig-field">
+                <label for="elig-cat">Reservation Category</label>
+                <select id="elig-cat">
+                  <option value="gen">General / EWS</option>
+                  <option value="obc">OBC (+3 yrs relaxation)</option>
+                  <option value="scst">SC / ST (+5 yrs relaxation)</option>
+                </select>
+              </div>
+              <div class="elig-field">
+                <label for="elig-edu">Highest Qualification</label>
+                <select id="elig-edu">
+                  <option value="eng">B.E. / B.Tech (Engineering)</option>
+                  <option value="science">B.Sc. / Agri / Forestry</option>
+                  <option value="any">Any Bachelor's Degree</option>
+                </select>
+              </div>
+            </div>
+            <div id="elig-summary" class="elig-result"></div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="chip-group" id="role-filters">
+              <button class="chip-btn active" data-rf="all">All Roles</button>
+              <button class="chip-btn" data-rf="UPSC Civil Services">UPSC Civil Services</button>
+              <button class="chip-btn" data-rf="Defence & CAPF">Defence &amp; CAPF</button>
+              <button class="chip-btn" data-rf="SSC / Banking / Regulatory">SSC / RBI / IBPS</button>
+              <button class="chip-btn" data-rf="Space, R&D & Tech">ISRO / DRDO</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Exam &amp; Role</th>
+                  <th>Age Limit (Gen)</th>
+                  <th>Attempts</th>
+                  <th>Qualification &amp; Key Duties</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="roles-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
         <!-- Section 5: 2025–2026 Trends, Partnerships & Innovation -->
         <section id="trends">
           <h2>2025–2026 National Trends, AI Tie-Ups &amp; Innovations</h2>
@@ -301,6 +372,41 @@
             </div>
           </div>
           <div id="trends-grid" class="cards-2"></div>
+        </section>
+
+        <!-- Section 5B: India's Future Growth & Contribution (Viksit Bharat 2047) -->
+        <section id="future-growth">
+          <h2>India's Future Growth &amp; How You Contribute (Viksit Bharat 2047)</h2>
+          <p class="lead-p">
+            India's roadmap to 2047 targets a multi-trillion-dollar developed economy anchored on <strong>manufacturing scale, sovereign AI &amp; semiconductors, $100B+ defence &amp; space commercialization, green hydrogen decarbonization, and 400M+ women workforce participation</strong>.
+          </p>
+
+          <div class="cvb-stats">
+            <div class="cvb-stat">
+              <div class="cvb-stat__num">$7.5T</div>
+              <div class="cvb-stat__label">Economy milestone targeted by 2030</div>
+            </div>
+            <div class="cvb-stat">
+              <div class="cvb-stat__num">$100B+</div>
+              <div class="cvb-stat__label">Defence economy target by 2047 (₹8.8T)</div>
+            </div>
+            <div class="cvb-stat">
+              <div class="cvb-stat__num">5 MMT</div>
+              <div class="cvb-stat__label">Annual Green Hydrogen target by 2030</div>
+            </div>
+            <div class="cvb-stat">
+              <div class="cvb-stat__num">400M+</div>
+              <div class="cvb-stat__label">Women workforce goal by 2047</div>
+            </div>
+          </div>
+
+          <div id="growth-pillars-grid" class="cards-2"></div>
+
+          <div class="controls-bar" style="margin-top:20px;">
+            <h3 style="margin:0;">Select Your Track: How to Contribute to India's Growth</h3>
+            <div class="chip-group" id="contrib-tabs"></div>
+          </div>
+          <div id="contrib-detail" class="contrib-box"></div>
         </section>
 
         <!-- Section 6: Covasant-Style FAQ Accordion -->

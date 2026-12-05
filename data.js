@@ -311,3 +311,195 @@ export const QUIZ_QUESTIONS = [
     explain: "I4C deploys Samanvaya, Pratibimb (cybercrime mapping), and CyTrain for law-enforcement capacity building."
   }
 ];
+
+export const JOB_PORTALS = [
+  { name: "UPSC Official Exam Portal", url: "https://upsc.gov.in/", category: "Civil Services & Defence", desc: "Official notifications, CSE, CAPF (AC), CDS, NDA, IFoS, IES & CMS recruitment." },
+  { name: "UPSC Online Application (OTR)", url: "https://upsconline.nic.in/", category: "Applications", desc: "One-Time Registration (OTR), online exam forms & admit card portal." },
+  { name: "Staff Selection Commission (SSC)", url: "https://ssc.gov.in/", category: "Central Group B & C", desc: "SSC CGL, CHSL, JE, GD Constable & central ministry ASO/Inspector roles." },
+  { name: "National Career Service (NCS)", url: "https://www.ncs.gov.in/", category: "National Portal", desc: "Ministry of Labour & Employment portal for verified public/private jobs & counselling." },
+  { name: "Join Indian Army", url: "https://joinindianarmy.nic.in/", category: "Armed Forces", desc: "Indian Army Officer entries (NDA, CDS, TGC, SSC Tech) & Agniveer notifications." },
+  { name: "Join Indian Navy", url: "https://www.joinindiannavy.gov.in/", category: "Armed Forces", desc: "Indian Naval Academy (INA), SSC Officer & Agnipath recruitment portal." },
+  { name: "DRDO Recruitment & RAC", url: "https://www.drdo.gov.in/", category: "Defence R&D", desc: "Scientist 'B' & CEPTAM technical roles in India's premier defence R&D agency." },
+  { name: "ISRO Careers", url: "https://www.isro.gov.in/Careers.html", category: "Space R&D", desc: "Scientist/Engineer (SC), Technical Assistant & space research openings." },
+  { name: "RBI Opportunities", url: "https://opportunities.rbi.org.in/", category: "Regulatory & Finance", desc: "RBI Grade B Officer, Assistant & specialist economist/analytics recruitment." },
+  { name: "IBPS Banking Portal", url: "https://ibps.in/", category: "Public Sector Banks", desc: "Probationary Officer (PO), Clerk & Specialist Officer exams for PSBs." },
+  { name: "Apprenticeship India (NAPS)", url: "https://www.apprenticeshipindia.gov.in/", category: "Skill & Industry", desc: "Skill India apprenticeships across manufacturing, EV, semicon & digital sectors." }
+];
+
+export const JOB_ROLES = [
+  {
+    role: "IAS / IPS / IFS & Central Services (UPSC CSE)",
+    track: "UPSC Civil Services",
+    minAge: 21,
+    maxAgeGen: 32,
+    obcBonus: 3,
+    scstBonus: 5,
+    attempts: "Gen/EWS: 6 | OBC: 9 | SC/ST: Unlimited (within age)",
+    edu: "any",
+    eduLabel: "Bachelor's degree in any discipline (Indian citizen required for IAS/IPS/IFS)",
+    duties: "District administration, public policy execution, law & order (IPS), diplomacy (IFS), revenue & audit (IRS/IA&AS)."
+  },
+  {
+    role: "CAPF Assistant Commandant (UPSC CAPF AC)",
+    track: "Defence & CAPF",
+    minAge: 20,
+    maxAgeGen: 25,
+    obcBonus: 3,
+    scstBonus: 5,
+    attempts: "No attempt cap (within age limit)",
+    edu: "any",
+    eduLabel: "Bachelor's degree from a recognized university (Male & Female eligible)",
+    duties: "Commanding border & internal security battalions in BSF, CRPF, CISF, ITBP & SSB under MHA."
+  },
+  {
+    role: "Indian Army / Navy / Air Force Officer (UPSC CDS)",
+    track: "Defence & CAPF",
+    minAge: 19,
+    maxAgeGen: 25,
+    obcBonus: 0,
+    scstBonus: 0,
+    attempts: "No attempt cap (within age & marital criteria)",
+    edu: "any",
+    eduLabel: "IMA/OTA: Any Graduate | INA: Engg Degree | AFA: 10+2 Physics & Math + Grad / B.Tech",
+    duties: "Commissioned military leadership across combat arms, naval fleet operations, and air defence."
+  },
+  {
+    role: "Indian Forest Service Officer (UPSC IFoS)",
+    track: "UPSC Civil Services",
+    minAge: 21,
+    maxAgeGen: 32,
+    obcBonus: 3,
+    scstBonus: 5,
+    attempts: "Gen/EWS: 6 | OBC: 9 | SC/ST: Unlimited (within age)",
+    edu: "science",
+    eduLabel: "Bachelor's degree in Science, Engineering, Agriculture, Forestry, or Veterinary Science",
+    duties: "Forest conservation, biodiversity management, climate resilience & wildlife governance."
+  },
+  {
+    role: "Central Secretariat ASO / Income Tax / CBI (SSC CGL)",
+    track: "SSC / Banking / Regulatory",
+    minAge: 18,
+    maxAgeGen: 30,
+    obcBonus: 3,
+    scstBonus: 5,
+    attempts: "No attempt cap (within post-specific age limit, up to 32 for select posts)",
+    edu: "any",
+    eduLabel: "Bachelor's degree in any discipline from a recognized university",
+    duties: "Policy drafting in Union Ministries (CSS), tax administration, audit & federal investigation."
+  },
+  {
+    role: "RBI Grade B Officer (Central Banking)",
+    track: "SSC / Banking / Regulatory",
+    minAge: 21,
+    maxAgeGen: 30,
+    obcBonus: 3,
+    scstBonus: 5,
+    attempts: "Gen: 6 attempts | Relaxed for OBC/SC/ST as per RBI rules",
+    edu: "any",
+    eduLabel: "Bachelor's degree (60% Gen / 50% SC-ST-PwBD) or Master's degree",
+    duties: "Monetary policy research, banking supervision, forex management & digital payments (UPI) regulation."
+  },
+  {
+    role: "ISRO / DRDO Scientist-Engineer",
+    track: "Space, R&D & Tech",
+    minAge: 21,
+    maxAgeGen: 28,
+    obcBonus: 3,
+    scstBonus: 5,
+    attempts: "No fixed attempt cap (within recruitment age limit)",
+    edu: "eng",
+    eduLabel: "B.E. / B.Tech in Electronics, Mechanical, Computer Science, or Aerospace (approx. 65%+ / GATE)",
+    duties: "Indigenous launch vehicles, defence AI systems, radar, avionics & sovereign chip/quantum research."
+  },
+  {
+    role: "Public Sector Bank Officer (IBPS PO)",
+    track: "SSC / Banking / Regulatory",
+    minAge: 20,
+    maxAgeGen: 30,
+    obcBonus: 3,
+    scstBonus: 5,
+    attempts: "No attempt cap (within age limit)",
+    edu: "any",
+    eduLabel: "Graduation in any discipline from a recognized university",
+    duties: "Credit delivery for MSMEs & agriculture, financial inclusion & priority-sector lending."
+  }
+];
+
+export const FUTURE_GROWTH_PILLARS = [
+  {
+    sector: "Macro Economy & Manufacturing",
+    target: "$7.5T Economy by 2030 -> Viksit Bharat 2047",
+    points: [
+      "Doubling manufacturing value-added via PLI schemes, Make in India & PM Gati-Shakti multimodal logistics.",
+      "Scaling formal employment & women's workforce participation toward 400M+ women in the workforce."
+    ]
+  },
+  {
+    sector: "Sovereign AI & Semicon 2.0",
+    target: "₹1,27,500 Cr Semicon 2.0 + IndiaAI Compute",
+    points: [
+      "Building 3nm design hubs (Noida/Bengaluru), ATMP/OSAT fabs, local chip materials & skilling 1 lakh chip engineers.",
+      "Scaling indigenous multilingual models (Sarvam AI, BharatGen) & global DPI partnerships (UPI/ONDC)."
+    ]
+  },
+  {
+    sector: "Defence & Space Self-Reliance",
+    target: "₹8.8T ($100B+) Defence Economy by 2047",
+    points: [
+      "Scaling defence exports from ₹38,424 cr (FY26) to ₹50,000 cr (2029) and $33B–$44B by 2047 across 80+ countries.",
+      "Expanding ISRO's $9B space economy (~440 startups) via IN-SPACe commercialization & deep-space missions."
+    ]
+  },
+  {
+    sector: "Green Hydrogen & Clean Tech",
+    target: "5 MMT/yr Green H2 (2030) -> Net Zero 2070",
+    points: [
+      "Decarbonizing steel, fertilizers, refineries & ports (VOC Port, Kandla) via GHCI certification & 3,000 MW/yr electrolysers.",
+      "Generating millions of clean-tech jobs across solar, battery storage, EVs & circular economy supply chains."
+    ]
+  }
+];
+
+export const CONTRIBUTION_TRACKS = [
+  {
+    id: "civil",
+    label: "Civil Servants & Governance",
+    headline: "Delivering Citizen-Centric Last-Mile Outcomes",
+    actions: [
+      "Lead Aspirational Districts/Blocks, Vibrant Villages border development & PM Dhan-Dhaanya Krishi convergence.",
+      "Modernize policing & cyber safety using MHA's I4C tools (Samanvaya, Pratibimb, CyTrain) and Digital Public Infrastructure.",
+      "Drive transparent capex execution, cooperative federalism, and outcome-based fiscal governance."
+    ]
+  },
+  {
+    id: "tech",
+    label: "AI, Semicon & Space Researchers",
+    headline: "Building Sovereign Compute, Chips & Deep Tech",
+    actions: [
+      "Contribute to sovereign foundation models (BharatGen, Sarvam AI) & healthcare challenges like CATCH 2.0.",
+      "Design indigenous 3nm chips, RISC-V/silicon IP, and defence AI pipelines (Drona 2.0, Jigasa, Chanakya).",
+      "Launch payloads, Earth observation analytics, and downstream space applications via ISRO & IN-SPACe."
+    ]
+  },
+  {
+    id: "startup",
+    label: "Entrepreneurs & MSMEs",
+    headline: "Scaling Global Supply Chains & Clean Manufacturing",
+    actions: [
+      "Build private defence & aerospace subsystems—private firms already drive ~45% of India's ₹38,424 cr defence exports.",
+      "Participate in SIGHT green hydrogen incentives, Bharat Cleantech Manufacturing, and PLI value chains.",
+      "Leverage UPI, ONDC, and BharatNet rural broadband to formalize Tier-2/Tier-3 commerce."
+    ]
+  },
+  {
+    id: "youth",
+    label: "Students & Skilled Workforce",
+    headline: "Powering India's Demographic Dividend",
+    actions: [
+      "Upskill via NAPS Apprenticeships, Skill India, and NEP 2020 multidisciplinary tracks in AI, EV & semiconductor fabs.",
+      "Join public service via UPSC CSE, CAPF AC, CDS, SSC, RBI, or ISRO/DRDO scientific cadres.",
+      "Advance regional-language knowledge inclusion (Bharatiya Bhasha Pustak) and grassroots civic innovation on MyGov."
+    ]
+  }
+];
+
