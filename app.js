@@ -131,7 +131,7 @@ mobileToc.addEventListener("change", () => {
   if (target) target.scrollIntoView({ behavior: "smooth" });
 });
 
-const sections = ["overview", "states-borders", "ministries-mha", "portals", "careers", "trends", "future-growth", "faq", "quiz"];
+const sections = ["overview", "states-borders", "ministries-mha", "portals", "careers", "trends", "future-growth", "architecture", "faq", "quiz"];
 const mobileNavPills = document.querySelectorAll(".m-nav-pill");
 window.addEventListener("scroll", () => {
   let active = sections[0];
@@ -359,8 +359,59 @@ renderMinistries();
 renderPortals();
 renderJobPortals();
 renderRolesAndEligibility();
+const ARCH_DETAILS = {
+  sources: {
+    title: "Layer 1: Official Government Sources & Verified Media",
+    bullets: [
+      "Live Feed: Press Information Bureau RSS 2.0 (https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Reg=3) serving real-time central releases.",
+      "Verified Directories: 24 GoI Portals (india.gov.in, igod.gov.in, upsc.gov.in, cabsec.gov.in, mha.gov.in, indiabudget.gov.in) + 11 Job Portals checked at HTTP 200.",
+      "Local Visuals (assets/): Official Indian Flag, National Emblem, India States/UTs Map, Sansad Bhavan, India Gate, Supreme Court, ISRO LVM3 & BSF photos."
+    ]
+  },
+  automation: {
+    title: "Layer 2: Hourly Automated Ingestion & GitOps Pipeline",
+    bullets: [
+      "Scheduler: Antigravity 'Hourly UPSC PIB Feed Updater' (CRON_TZ=Asia/Kolkata 0 * * * *) plus reusable GitHub Actions template (scripts/hourly-updates.workflow.yml).",
+      "Fetcher (scripts/update_feed.py): Parses PIB XML RSS, strips BOM, maps topic keywords to local assets/*.jpg via pick_image(), and writes updates.json.",
+      "GitOps Sync: Commits updates.json only when changed and pushes over TLS (http.sslBackend=openssl) to origin/main."
+    ]
+  },
+  delivery: {
+    title: "Layer 3: Zero-Build Static Hosting & CDN Delivery",
+    bullets: [
+      "GitHub Pages (https://sivamohanbabu.github.io/upsc-india-governance-hub/): Serves branch main (/) over enforced HTTPS with automatic pages-build-deployment.",
+      "Zero Build Step: Pure HTML5, CSS3, and ES6 Modules load directly without bundlers or external npm runtime dependencies.",
+      "Local Mirror (http://127.0.0.1:8766): Served via Python http.server for instant local preview and testing."
+    ]
+  },
+  frontend: {
+    title: "Layer 4: Responsive Covasant-Style Interactive Client",
+    bullets: [
+      "Hourly Client Loop (app.js): Polls updates.json?t=... every 3,600s, rotates Hero Landmark Carousel, pops #notif-toast, and triggers optional Browser Notifications.",
+      "Interactive Study Modules: Web Speech API Audio Brief, India Borders & 36 States/UTs filter, Interactive Eligibility Checker (isRoleEligible), and Prelims Quiz.",
+      "Multi-Device UX: Sticky scroll-spy TOC on desktop (>=1001px) and scrollable .mobile-nav-strip + hamburger drawer on mobile/tablet (<=1000px)."
+    ]
+  }
+};
+
+function renderArchitecture(key) {
+  const nodes = document.querySelectorAll("#arch-layers .arch-node");
+  if (!nodes.length) return;
+  nodes.forEach((n) => n.classList.toggle("active", n.dataset.arch === key));
+  const detail = ARCH_DETAILS[key] || ARCH_DETAILS.sources;
+  document.getElementById("arch-detail").innerHTML = `
+    <h3>${detail.title}</h3>
+    <ul>${detail.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+  `;
+}
+
+document.querySelectorAll("#arch-layers .arch-node").forEach((node) => {
+  node.addEventListener("click", () => renderArchitecture(node.dataset.arch));
+});
+
 renderTrends();
 renderFutureGrowth();
+renderArchitecture("sources");
 renderQuiz();
 initHourlyUpdatesAndNotifications();
 

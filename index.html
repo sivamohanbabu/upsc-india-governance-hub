@@ -68,6 +68,7 @@
       <a class="m-nav-pill" href="#careers">Jobs &amp; Eligibility</a>
       <a class="m-nav-pill" href="#trends">2025–26 Trends</a>
       <a class="m-nav-pill" href="#future-growth">Future Growth</a>
+      <a class="m-nav-pill" href="#architecture">Architecture</a>
       <a class="m-nav-pill" href="#faq">FAQ</a>
       <a class="m-nav-pill" href="#quiz">Quiz</a>
     </div>
@@ -170,6 +171,7 @@
           <li><a class="cvx-toc__link" href="#careers">Job Portals, Roles &amp; Eligibility</a></li>
           <li><a class="cvx-toc__link" href="#trends">2025–26 Trends &amp; AI Tie-Ups</a></li>
           <li><a class="cvx-toc__link" href="#future-growth">Future Growth &amp; 2047 Contribution</a></li>
+          <li><a class="cvx-toc__link" href="#architecture">System Architecture</a></li>
           <li><a class="cvx-toc__link" href="#faq">High-Yield UPSC FAQ</a></li>
           <li><a class="cvx-toc__link" href="#quiz">Prelims Practice Lab</a></li>
         </ul>
@@ -191,6 +193,7 @@
           <option value="#careers">Job Portals, Roles &amp; Eligibility</option>
           <option value="#trends">2025–26 Trends &amp; AI Tie-Ups</option>
           <option value="#future-growth">Future Growth &amp; 2047 Contribution</option>
+          <option value="#architecture">System Architecture</option>
           <option value="#faq">High-Yield UPSC FAQ</option>
           <option value="#quiz">Prelims Practice Lab</option>
         </select>
@@ -440,6 +443,42 @@
             <div class="chip-group" id="contrib-tabs"></div>
           </div>
           <div id="contrib-detail" class="contrib-box"></div>
+        </section>
+
+        <!-- Section 5C: Interactive System Architecture Explorer -->
+        <section id="architecture">
+          <h2>System &amp; Hourly Automation Architecture</h2>
+          <p class="lead-p">
+            Zero-build static architecture combining <strong>official PIB RSS ingestion</strong>, <strong>hourly cron automation</strong>, <strong>GitHub Pages HTTPS delivery</strong>, and a responsive <strong>ES6 client engine</strong>. Click any layer below to inspect its components and dataflow.
+          </p>
+
+          <div class="arch-flow" id="arch-layers">
+            <button class="arch-node active" data-arch="sources" type="button">
+              <span class="arch-step">Layer 1</span>
+              <strong>Official Sources &amp; Assets</strong>
+              <span class="muted">PIB RSS 2.0 · 24 GoI Portals · Wikimedia</span>
+            </button>
+            <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+            <button class="arch-node" data-arch="automation" type="button">
+              <span class="arch-step">Layer 2</span>
+              <strong>Hourly Automation Pipeline</strong>
+              <span class="muted">Cron (0 * * * *) · update_feed.py · updates.json</span>
+            </button>
+            <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+            <button class="arch-node" data-arch="delivery" type="button">
+              <span class="arch-step">Layer 3</span>
+              <strong>GitHub Pages Delivery</strong>
+              <span class="muted">main branch · HTTPS CDN · Zero Build</span>
+            </button>
+            <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+            <button class="arch-node" data-arch="frontend" type="button">
+              <span class="arch-step">Layer 4</span>
+              <strong>Interactive Client Engine</strong>
+              <span class="muted">Hourly Toast · Ticker · Eligibility · Quiz</span>
+            </button>
+          </div>
+
+          <div id="arch-detail" class="contrib-box"></div>
         </section>
 
         <!-- Section 6: Covasant-Style FAQ Accordion -->
