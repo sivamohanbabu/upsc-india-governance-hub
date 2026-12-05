@@ -54,13 +54,16 @@ const state = {
   speaking: false
 };
 
-// Mega-menu toggle
+// Mega-menu & Mobile Menu toggle
 const megaBtn = document.getElementById("btn-mega");
+const mobileMenuBtn = document.getElementById("btn-mobile-menu");
 const megaPanel = document.getElementById("mega-panel");
-megaBtn.addEventListener("click", (e) => {
+function toggleMega(e) {
   e.stopPropagation();
   megaPanel.classList.toggle("hidden");
-});
+}
+megaBtn.addEventListener("click", toggleMega);
+if (mobileMenuBtn) mobileMenuBtn.addEventListener("click", toggleMega);
 document.addEventListener("click", () => megaPanel.classList.add("hidden"));
 megaPanel.querySelectorAll("a").forEach((a) =>
   a.addEventListener("click", () => megaPanel.classList.add("hidden"))
@@ -129,13 +132,15 @@ mobileToc.addEventListener("change", () => {
 });
 
 const sections = ["overview", "states-borders", "ministries-mha", "portals", "careers", "trends", "future-growth", "faq", "quiz"];
+const mobileNavPills = document.querySelectorAll(".m-nav-pill");
 window.addEventListener("scroll", () => {
   let active = sections[0];
   for (const id of sections) {
     const el = document.getElementById(id);
-    if (el && el.getBoundingClientRect().top <= 160) active = id;
+    if (el && el.getBoundingClientRect().top <= 180) active = id;
   }
   tocLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${active}`));
+  mobileNavPills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === `#${active}`));
 });
 
 const copyUrlBtn = document.getElementById("btn-copy-url");
